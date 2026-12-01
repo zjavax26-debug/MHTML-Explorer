@@ -26,7 +26,7 @@ GitHub Actions also builds a Debug APK automatically when changes are pushed to 
 
 ## Release optimization
 
-Release builds use R8 for code shrinking, optimization, and name obfuscation, plus Android resource shrinking. Debug builds remain unminified for easier testing.
+Release builds use R8 for code shrinking, optimization, and name obfuscation, plus Android resource shrinking. The optimized resource-shrinking pipeline is enabled for Android Gradle Plugin 8.13. Debug builds remain unminified for easier testing.
 
 The generated icon is included as an Android adaptive launcher icon. The app's source repository remains public; the signing key must never be committed to it.
 
