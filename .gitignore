@@ -8,3 +8,8 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Never commit signing material or locally generated signing config.
+*.jks
+*.keystore
+key.properties
