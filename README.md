@@ -42,10 +42,7 @@ Before publishing the first signed Release APK, add these four secrets under **G
 Create a permanent upload/release keystore locally. For example, with JDK 17 or newer:
 
 ```bash
-keytool -genkeypair -v \\
-  -keystore mhtml-explorer-release.jks \\
-  -alias mhtml-explorer \\
-  -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkeypair -v -keystore mhtml-explorer-release.jks -alias mhtml-explorer -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 When prompted, create and securely store the passwords. Do not upload the `.jks` file or its Base64 text to this public repository.
