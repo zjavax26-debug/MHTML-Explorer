@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/mhtml-explorer-release.jks
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -36,6 +35,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Set keystore path
+        run: echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/mhtml-explorer-release.jks" >> "$GITHUB_ENV"
 
       - name: Validate signing secrets and decode keystore
         env:
